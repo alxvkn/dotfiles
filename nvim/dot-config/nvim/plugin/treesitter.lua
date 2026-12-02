@@ -34,7 +34,7 @@ local function setup_tto_select()
   require('nvim-treesitter-textobjects').setup {
     select = {
       lookahead = true,
-    }
+    },
   }
   local select_mappings = {
     ['af'] = '@function.outer',
@@ -79,6 +79,7 @@ vim.api.nvim_create_autocmd('FileType', {
           vim.treesitter.language.get_lang(args.match)
         ) then
       vim.treesitter.start()
+      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
       vim.wo[0][0].foldmethod = 'expr'
 
@@ -89,5 +90,5 @@ vim.api.nvim_create_autocmd('FileType', {
       vim.keymap.set('n', '<Leader>t', bind(tto_swap.swap_next, '@parameter.inner'))
       vim.keymap.set('n', '<Leader>T', bind(tto_swap.swap_previous, '@parameter.inner'))
     end
-  end
+  end,
 })
