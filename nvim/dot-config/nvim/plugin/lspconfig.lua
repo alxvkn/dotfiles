@@ -21,7 +21,13 @@ local servers = {
       },
     },
   },
-  { 'clangd' },
+  {
+    'clangd',
+    cmd = {
+      'clangd',
+      '--query-driver=' .. vim.env.HOME .. '/.platformio/packages/toolchain-*/bin/*-g*',
+    },
+  },
   { 'shuck' },
   { 'pyright' },
   { 'rust_analyzer' },
